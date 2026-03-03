@@ -377,6 +377,134 @@ The CSS is scoped under `.lcars-admin` — add this class to your `<body>` or ro
 
 **Typography:** LCARS uses `"Arial Narrow", Arial, sans-serif`. The CSS sets this on `.lcars-admin`. Nav items, labels, and buttons are uppercase. Body content uses normal case.
 
+## Design Customization
+
+LCARS is a design *system*, not a single fixed look. Every Star Trek series adapts it differently. The skill provides boundaries (what makes it LCARS) and freedom (what you can change).
+
+### Non-Negotiable (The LCARS Identity)
+
+- **Black background** — always `#000` or near-black
+- **Rounded corners everywhere** — pill shapes, elbows, no sharp 90-degree edges
+- **Condensed uppercase type** — for nav, labels, buttons, headings
+- **Pastel-on-dark palette** — light colors on dark backgrounds, never dark-on-white
+- **Frame structure** — at least one elbow + bar combination visible on desktop
+- **Pill-shaped nav items** — rounded-end navigation links
+
+### Color Themes
+
+Override CSS custom properties to change the entire mood. The default is Classic TNG (warm pastels). Alternate presets:
+
+```css
+/* Nemesis Blue — cool-shifted, used in Star Trek: Nemesis */
+.lcars-admin.theme-nemesis {
+  --lcars-pale-canary: #cef;
+  --lcars-golden-tanoi: #9cf;
+  --lcars-neon-carrot: #69c;
+  --lcars-anakiwa: #ace;
+  --lcars-blue-bell: #68a;
+  --lcars-sidebar-color: #68a;
+  --lcars-heading: #9cf;
+  --lcars-text: #cef;
+}
+
+/* Lower Decks — warm orange, playful */
+.lcars-admin.theme-lower-decks {
+  --lcars-pale-canary: #fc9;
+  --lcars-golden-tanoi: #f93;
+  --lcars-neon-carrot: #f60;
+  --lcars-anakiwa: #fc6;
+  --lcars-blue-bell: #c96;
+  --lcars-hopbush: #f69;
+  --lcars-sidebar-color: #c96;
+  --lcars-heading: #f93;
+  --lcars-text: #fc9;
+}
+
+/* Picard — steely, desaturated, modern */
+.lcars-admin.theme-picard {
+  --lcars-pale-canary: #bbc;
+  --lcars-golden-tanoi: #99a;
+  --lcars-neon-carrot: #889;
+  --lcars-anakiwa: #aab;
+  --lcars-blue-bell: #778;
+  --lcars-hopbush: #98a;
+  --lcars-sidebar-color: #778;
+  --lcars-heading: #99a;
+  --lcars-text: #bbc;
+}
+```
+
+Apply with `<body class="lcars-admin theme-nemesis">`. Create custom themes by overriding any subset of variables.
+
+### Alert States
+
+LCARS interfaces dramatically recolor during alerts. Override the key variables:
+
+```css
+/* Red Alert — override on body or a container */
+.lcars-admin.red-alert {
+  --lcars-golden-tanoi: #f44;
+  --lcars-pale-canary: #f88;
+  --lcars-anakiwa: #f66;
+  --lcars-sidebar-color: #a00;
+  --lcars-blue-bell: #a00;
+}
+
+/* Yellow Alert */
+.lcars-admin.yellow-alert {
+  --lcars-golden-tanoi: #fc0;
+  --lcars-pale-canary: #fe6;
+  --lcars-anakiwa: #fd3;
+  --lcars-sidebar-color: #a80;
+  --lcars-blue-bell: #a80;
+}
+```
+
+Toggle alert classes dynamically via JS/Stimulus/LiveView to shift the entire UI.
+
+### Department Colors
+
+Assign sidebar or accent colors by department/function:
+
+| Department | Accent Color | Hex |
+|------------|-------------|-----|
+| Command | Gold | `#fc6` |
+| Science | Teal | `#6cc` |
+| Engineering | Red-orange | `#f63` |
+| Tactical | Orange | `#f93` |
+| Medical | Blue | `#69f` |
+| Operations | Pale canary | `#ff9` |
+
+Use by overriding `--lcars-sidebar-color` or `--lcars-golden-tanoi` per section or page.
+
+### Layout Variations
+
+The default is a full frame (elbows on both corners + top/bottom bars). Variations:
+
+- **L-frame** — remove bottom elbows/bar for a lighter feel. Just top elbow + top bar + sidebar
+- **Sidebar-only** — no elbows or bars at all. Just the sidebar strip + nav pills next to content. Simplest layout
+- **Right-anchored** — mirror the elbows to the right side (add `-top-right` / `-bottom-right` elbow classes)
+
+To implement L-frame, simply remove the bottom row from the grid:
+```html
+<!-- Remove these three elements for L-frame -->
+<!-- <div class="lcars-elbow lcars-elbow-bottom-left"></div> -->
+<!-- <div class="lcars-bar-bottom">...</div> -->
+```
+
+### What You Can Freely Change
+
+- Number and thickness of decorative bars and caps
+- Cap colors (the small accent blocks at bar ends)
+- Sidebar width and strip thickness
+- Elbow corner radius size
+- Number of decorative elements (more = busier TNG feel, fewer = modern Picard feel)
+- Bar end-cap count and arrangement
+- Content area padding and spacing
+- Badge and button color assignments
+- Table header color
+- Animation presence (data cascade, blinkies) — add or omit as desired
+
 ## Common Mistakes
 
 | Mistake | Fix |
@@ -387,3 +515,4 @@ The CSS is scoped under `.lcars-admin` — add this class to your `<body>` or ro
 | Mixing Tailwind color classes with LCARS classes | Remove all `bg-*`, `text-gray-*`, `border-gray-*` when using LCARS classes |
 | Forgetting `!important` on third-party CSS overrides | Bulma/Bootstrap backgrounds need `!important` in LCARS overrides |
 | Using framework route helpers in shared nav partials | Use framework-appropriate absolute paths or main app helper prefixes |
+| Making all LCARS interfaces look identical | Use color themes, layout variations, and department colors to differentiate |

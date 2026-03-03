@@ -10,7 +10,7 @@ LCARS (Library Computer Access and Retrieval System) is the iconic computer inte
 
 ## What's Included
 
-- **`SKILL.md`** — Claude Code skill with complete design reference: color palette, 30+ component classes, layout patterns, common mistakes, and framework-specific implementations
+- **`SKILL.md`** — Claude Code skill with complete design reference: color palette, 30+ component classes, layout patterns, design customization (color themes, alert states, department colors, layout variations), and framework-specific implementations
 - **`lcars-admin.css`** — Production-ready CSS file (~900 lines) with all LCARS components scoped under `.lcars-admin`
 
 ## Frameworks Covered
@@ -67,6 +67,18 @@ cp lcars-admin.css your-project/path-to-stylesheets/
 | Eggplant | `#646` | `--lcars-eggplant` |
 | Lilac | `#c9c` | `--lcars-lilac` |
 | Red Alert | `#f44` | `--lcars-red-alert` |
+
+## Design Customization
+
+LCARS is a design *system*, not a single fixed look. The skill provides:
+
+- **4 color theme presets** — Classic TNG (warm), Nemesis Blue (cool), Lower Decks (orange), Picard (steely)
+- **Alert states** — Red and yellow alert CSS overrides that recolor the entire UI
+- **Department colors** — Command (gold), Science (teal), Engineering (red-orange), Tactical (orange), Medical (blue)
+- **Layout variations** — Full frame, L-frame, sidebar-only, right-anchored
+- **Clear boundaries** — What's non-negotiable (black bg, rounded corners, pastel-on-dark) vs freely customizable
+
+Apply a theme: `<body class="lcars-admin theme-nemesis">`
 
 ## License
 
