@@ -1,0 +1,912 @@
+/* LCARS Admin Theme — scoped under .lcars-admin */
+
+/* === Color Palette === */
+.lcars-admin {
+  --lcars-pale-canary: #ff9;
+  --lcars-golden-tanoi: #fc6;
+  --lcars-neon-carrot: #f93;
+  --lcars-eggplant: #646;
+  --lcars-lilac: #c9c;
+  --lcars-anakiwa: #9cf;
+  --lcars-blue-bell: #99c;
+  --lcars-hopbush: #c69;
+  --lcars-periwinkle: #ccf;
+  --lcars-red-alert: #f44;
+  --lcars-mars: #f84;
+
+  --lcars-bg: #000;
+  --lcars-text: #ff9;
+  --lcars-text-muted: #99c;
+  --lcars-sidebar-bg: #000;
+  --lcars-sidebar-color: #99c;
+  --lcars-heading: #fc6;
+  --lcars-elbow-color: #99c;
+  --lcars-bar-top: #fc6;
+  --lcars-bar-bottom: #99c;
+}
+
+/* === Base === */
+.lcars-admin {
+  background: var(--lcars-bg);
+  color: var(--lcars-text);
+  font-family: "Arial Narrow", Arial, sans-serif;
+}
+
+/* === LCARS Frame === */
+.lcars-frame {
+  grid-template-columns: 2.5rem 13rem 1fr;
+  grid-template-rows: auto 1fr auto;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Elbows */
+.lcars-elbow {
+  height: 4rem;
+  position: relative;
+  background: var(--lcars-elbow-color);
+  grid-column: 1 / 3;
+}
+
+.lcars-elbow-top-left {
+  border-radius: 2rem 0 0 0;
+  grid-row: 1;
+}
+
+.lcars-elbow-top-left::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: calc(100% - 2.5rem);
+  height: calc(100% - 1.5rem);
+  background: var(--lcars-bg);
+  border-radius: 1rem 0 0 0;
+}
+
+.lcars-elbow-bottom-left {
+  border-radius: 0 0 0 2rem;
+  grid-row: 3;
+}
+
+.lcars-elbow-bottom-left::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: calc(100% - 2.5rem);
+  height: calc(100% - 1.5rem);
+  background: var(--lcars-bg);
+  border-radius: 0 0 0 1rem;
+}
+
+/* Bars */
+.lcars-bar-top {
+  grid-column: 3;
+  grid-row: 1;
+  display: flex;
+  align-items: flex-end;
+  gap: 0.375rem;
+  padding-bottom: 0;
+}
+
+.lcars-bar-top-fill {
+  flex: 1;
+  height: 1.5rem;
+  background: var(--lcars-bar-top);
+}
+
+.lcars-bar-top-cap {
+  height: 1.5rem;
+  width: 6rem;
+  border-radius: 0 0 1rem 0;
+}
+
+.lcars-bar-top-title {
+  padding: 0.5rem 1.5rem;
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--lcars-heading);
+  white-space: nowrap;
+}
+
+.lcars-bar-bottom {
+  grid-column: 3;
+  grid-row: 3;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.375rem;
+}
+
+.lcars-bar-bottom-fill {
+  flex: 1;
+  height: 1.5rem;
+  background: var(--lcars-bar-bottom);
+}
+
+.lcars-bar-bottom-cap {
+  height: 1.5rem;
+  width: 6rem;
+  border-radius: 0 1rem 0 0;
+}
+
+/* Sidebar strip */
+.lcars-sidebar-strip {
+  grid-column: 1;
+  grid-row: 2;
+  background: var(--lcars-sidebar-color);
+}
+
+/* Sidebar nav area */
+.lcars-sidebar-nav {
+  grid-column: 2;
+  grid-row: 2;
+  background: var(--lcars-bg);
+  overflow-y: auto;
+  padding: 0.25rem 0.5rem;
+}
+
+/* Main content */
+.lcars-content {
+  grid-column: 3;
+  grid-row: 2;
+  overflow-y: auto;
+  padding: 1.5rem 2rem;
+  background: var(--lcars-bg);
+}
+
+/* === Navigation === */
+.lcars-nav-section {
+  display: block;
+  padding: 0.5rem 0.75rem 0.125rem;
+  font-size: 0.6rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--lcars-lilac);
+}
+
+.lcars-nav-item {
+  display: block;
+  padding: 0.25rem 0.75rem;
+  margin: 1px 0;
+  font-size: 0.8rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #000;
+  background: var(--lcars-blue-bell);
+  border-radius: 0 1rem 1rem 0;
+  transition: background 0.15s;
+  letter-spacing: 0.05em;
+}
+
+.lcars-nav-item:hover {
+  background: var(--lcars-pale-canary);
+  color: #000;
+}
+
+.lcars-nav-item.active {
+  background: var(--lcars-golden-tanoi);
+  color: #000;
+}
+
+/* === Headings === */
+.lcars-admin h2 {
+  color: var(--lcars-heading);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* === Panels === */
+.lcars-panel {
+  background: rgba(40, 40, 60, 0.6);
+  border: 1px solid var(--lcars-blue-bell);
+  border-radius: 0 1rem 1rem 0;
+  padding: 1.5rem;
+}
+
+/* === Tables === */
+.lcars-table {
+  width: 100%;
+  border-spacing: 0 2px;
+  border-collapse: separate;
+  font-size: 0.875rem;
+}
+
+.lcars-table thead th {
+  padding: 0.5rem 1rem;
+  text-align: left;
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: #000;
+  background: var(--lcars-blue-bell);
+  white-space: nowrap;
+}
+
+.lcars-table thead th:first-child {
+  border-radius: 1rem 0 0 1rem;
+}
+
+.lcars-table thead th:last-child {
+  border-radius: 0 1rem 1rem 0;
+}
+
+.lcars-table tbody tr {
+  cursor: pointer;
+  transition: background 0.1s;
+}
+
+.lcars-table tbody tr:hover {
+  background: rgba(153, 153, 204, 0.15);
+}
+
+.lcars-table tbody td {
+  padding: 0.5rem 1rem;
+  color: var(--lcars-periwinkle);
+  white-space: nowrap;
+  border-bottom: 1px solid rgba(153, 153, 204, 0.15);
+}
+
+.lcars-table code {
+  background: rgba(153, 153, 204, 0.2);
+  padding: 0.1rem 0.4rem;
+  border-radius: 3px;
+  color: var(--lcars-anakiwa);
+}
+
+/* === Buttons === */
+.lcars-btn {
+  display: inline-block;
+  padding: 0.5rem 1.5rem;
+  font-family: "Arial Narrow", Arial, sans-serif;
+  font-size: 0.875rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  color: #000;
+  border: none;
+  border-radius: 1rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.lcars-btn-primary {
+  background: var(--lcars-anakiwa);
+}
+
+.lcars-btn-primary:hover {
+  background: var(--lcars-periwinkle);
+}
+
+.lcars-btn-danger {
+  background: var(--lcars-red-alert);
+}
+
+.lcars-btn-danger:hover {
+  background: #f66;
+}
+
+.lcars-btn-secondary {
+  background: var(--lcars-golden-tanoi);
+}
+
+.lcars-btn-secondary:hover {
+  background: var(--lcars-pale-canary);
+}
+
+/* === Detail Grid === */
+.lcars-detail-label {
+  font-size: 0.7rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--lcars-golden-tanoi);
+}
+
+.lcars-detail-value {
+  color: var(--lcars-periwinkle);
+  margin-top: 0.25rem;
+}
+
+.lcars-detail-value a {
+  color: var(--lcars-anakiwa);
+  text-decoration: none;
+}
+
+.lcars-detail-value a:hover {
+  color: var(--lcars-pale-canary);
+}
+
+.lcars-detail-value code {
+  background: rgba(153, 153, 204, 0.2);
+  padding: 0.1rem 0.4rem;
+  border-radius: 3px;
+  color: var(--lcars-anakiwa);
+}
+
+/* === Stats === */
+.lcars-stat {
+  text-align: center;
+  padding: 1rem;
+  background: rgba(40, 40, 60, 0.6);
+  border: 1px solid rgba(153, 153, 204, 0.3);
+  border-radius: 0.5rem;
+}
+
+.lcars-stat-value {
+  font-size: 1.75rem;
+  font-weight: bold;
+  color: var(--lcars-golden-tanoi);
+}
+
+.lcars-stat-value a {
+  color: var(--lcars-golden-tanoi);
+  text-decoration: none;
+}
+
+.lcars-stat-value a:hover {
+  color: var(--lcars-pale-canary);
+}
+
+.lcars-stat-label {
+  font-size: 0.7rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--lcars-anakiwa);
+  margin-top: 0.25rem;
+}
+
+/* === Links === */
+.lcars-link {
+  color: var(--lcars-anakiwa);
+  text-decoration: none;
+}
+
+.lcars-link:hover {
+  color: var(--lcars-pale-canary);
+}
+
+/* === Flash Messages === */
+.lcars-flash-notice {
+  background: rgba(153, 204, 255, 0.1);
+  border: 1px solid var(--lcars-anakiwa);
+  border-radius: 0 1rem 1rem 0;
+  padding: 1rem 1.5rem;
+  margin-bottom: 1rem;
+  color: var(--lcars-anakiwa);
+}
+
+.lcars-flash-alert {
+  background: rgba(255, 68, 68, 0.1);
+  border: 1px solid var(--lcars-red-alert);
+  border-radius: 0 1rem 1rem 0;
+  padding: 1rem 1.5rem;
+  margin-bottom: 1rem;
+  color: var(--lcars-red-alert);
+}
+
+/* === Forms === */
+.lcars-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--lcars-golden-tanoi);
+}
+
+.lcars-input {
+  display: block;
+  width: 100%;
+  margin-top: 0.25rem;
+  padding: 0.5rem 0.75rem;
+  background: #111;
+  border: 1px solid var(--lcars-blue-bell);
+  border-radius: 0.5rem;
+  color: var(--lcars-periwinkle);
+  font-family: "Arial Narrow", Arial, sans-serif;
+  font-size: 0.9rem;
+}
+
+.lcars-input:focus {
+  outline: none;
+  border-color: var(--lcars-golden-tanoi);
+  box-shadow: 0 0 0 1px var(--lcars-golden-tanoi);
+}
+
+.lcars-checkbox {
+  accent-color: var(--lcars-golden-tanoi);
+}
+
+.lcars-checkbox-label {
+  font-size: 0.85rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--lcars-golden-tanoi);
+}
+
+/* === Status Badges === */
+.lcars-badge {
+  display: inline-block;
+  padding: 0.15rem 0.75rem;
+  font-size: 0.7rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border-radius: 1rem;
+  color: #000;
+}
+
+.lcars-badge-completed { background: var(--lcars-anakiwa); }
+.lcars-badge-processing { background: var(--lcars-golden-tanoi); }
+.lcars-badge-pending { background: var(--lcars-blue-bell); }
+.lcars-badge-failed { background: var(--lcars-red-alert); }
+.lcars-badge-skipped { background: var(--lcars-eggplant); color: var(--lcars-lilac); }
+
+/* === Code Blocks === */
+.lcars-code {
+  background: rgba(153, 153, 204, 0.15);
+  padding: 0.1rem 0.4rem;
+  border-radius: 3px;
+  color: var(--lcars-anakiwa);
+  font-size: 0.9em;
+}
+
+.lcars-pre {
+  background: rgba(40, 40, 60, 0.8);
+  border: 1px solid rgba(153, 153, 204, 0.3);
+  padding: 1rem;
+  border-radius: 0.5rem;
+  overflow-x: auto;
+  font-size: 0.85rem;
+  color: var(--lcars-periwinkle);
+}
+
+.lcars-pre code {
+  background: none;
+  padding: 0;
+  color: inherit;
+}
+
+.lcars-pre strong {
+  color: var(--lcars-golden-tanoi);
+}
+
+/* === Section Headings === */
+.lcars-section-title {
+  color: var(--lcars-golden-tanoi);
+  font-size: 1.1rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.lcars-section-title-alert {
+  color: var(--lcars-red-alert);
+}
+
+/* === Deploy Day Grid === */
+.lcars-deploy-day {
+  text-align: center;
+  padding: 0.5rem;
+  background: rgba(40, 40, 60, 0.6);
+  border: 1px solid rgba(153, 153, 204, 0.2);
+  border-radius: 0.5rem;
+}
+
+.lcars-deploy-day-label {
+  font-size: 0.7rem;
+  color: var(--lcars-text-muted);
+}
+
+.lcars-deploy-day-count {
+  font-size: 1.125rem;
+  font-weight: bold;
+}
+
+.lcars-deploy-day-count.has-deploys {
+  color: var(--lcars-anakiwa);
+}
+
+.lcars-deploy-day-count.no-deploys {
+  color: var(--lcars-eggplant);
+}
+
+.lcars-deploy-day-date {
+  font-size: 0.7rem;
+  color: var(--lcars-eggplant);
+}
+
+/* === Instructional Content === */
+.lcars-instructions {
+  color: var(--lcars-periwinkle);
+}
+
+.lcars-instructions strong {
+  color: var(--lcars-golden-tanoi);
+}
+
+.lcars-instructions a {
+  color: var(--lcars-anakiwa);
+}
+
+.lcars-instructions a:hover {
+  color: var(--lcars-pale-canary);
+}
+
+.lcars-instructions code {
+  background: rgba(153, 153, 204, 0.2);
+  padding: 0.1rem 0.4rem;
+  border-radius: 3px;
+  color: var(--lcars-anakiwa);
+}
+
+.lcars-instructions ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+}
+
+.lcars-instructions ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+}
+
+/* === Prose (docs) === */
+.lcars-admin .lcars-prose h1,
+.lcars-admin .lcars-prose h2,
+.lcars-admin .lcars-prose h3,
+.lcars-admin .lcars-prose h4,
+.lcars-admin .lcars-prose h5,
+.lcars-admin .lcars-prose h6 {
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+  font-weight: bold;
+  color: var(--lcars-golden-tanoi);
+}
+
+.lcars-admin .lcars-prose h1 { font-size: 1.6em; }
+.lcars-admin .lcars-prose h2 {
+  font-size: 1.35em;
+  border-bottom: 1px solid var(--lcars-eggplant);
+  padding-bottom: 0.3em;
+}
+.lcars-admin .lcars-prose h3 { font-size: 1.15em; }
+
+.lcars-admin .lcars-prose p { margin: 0.75em 0; color: var(--lcars-periwinkle); }
+.lcars-admin .lcars-prose ol { list-style-type: decimal; padding-left: 2em; margin: 0.5em 0; color: var(--lcars-periwinkle); }
+.lcars-admin .lcars-prose ul { list-style-type: disc; padding-left: 2em; margin: 0.5em 0; color: var(--lcars-periwinkle); }
+.lcars-admin .lcars-prose ol ol, .lcars-admin .lcars-prose ul ol { list-style-type: decimal; padding-left: 2em; }
+.lcars-admin .lcars-prose ol ul, .lcars-admin .lcars-prose ul ul { list-style-type: disc; padding-left: 2em; }
+.lcars-admin .lcars-prose li { margin: 0.25em 0; display: list-item; }
+
+.lcars-admin .lcars-prose code {
+  background: rgba(153, 153, 204, 0.2);
+  padding: 0.15em 0.4em;
+  border-radius: 3px;
+  font-size: 0.9em;
+  color: var(--lcars-anakiwa);
+}
+
+.lcars-admin .lcars-prose pre {
+  background: rgba(40, 40, 60, 0.8);
+  border: 1px solid rgba(153, 153, 204, 0.3);
+  padding: 1em;
+  border-radius: 6px;
+  overflow-x: auto;
+  margin: 1em 0;
+}
+
+.lcars-admin .lcars-prose pre code { background: none; padding: 0; color: var(--lcars-periwinkle); }
+.lcars-admin .lcars-prose table { border-collapse: collapse; margin: 1em 0; width: 100%; }
+
+.lcars-admin .lcars-prose th,
+.lcars-admin .lcars-prose td {
+  border: 1px solid var(--lcars-eggplant);
+  padding: 0.5em 0.75em;
+  text-align: left;
+  color: var(--lcars-periwinkle);
+}
+
+.lcars-admin .lcars-prose th {
+  background: var(--lcars-blue-bell);
+  color: #000;
+  font-weight: 600;
+}
+
+.lcars-admin .lcars-prose a { color: var(--lcars-anakiwa); text-decoration: underline; }
+.lcars-admin .lcars-prose a:hover { color: var(--lcars-pale-canary); }
+
+.lcars-admin .lcars-prose blockquote {
+  border-left: 4px solid var(--lcars-hopbush);
+  padding-left: 1em;
+  margin: 1em 0;
+  color: var(--lcars-lilac);
+}
+
+.lcars-admin .lcars-prose strong { font-weight: bold; color: var(--lcars-golden-tanoi); }
+
+/* === Muted text === */
+.lcars-muted {
+  color: var(--lcars-text-muted);
+}
+
+.lcars-empty {
+  color: var(--lcars-eggplant);
+}
+
+/* === Mobile === */
+.lcars-mobile-bar {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .lcars-mobile-bar {
+    display: flex;
+    align-items: center;
+    background: var(--lcars-golden-tanoi);
+    padding: 0.5rem 1rem;
+    gap: 0.75rem;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+
+  .lcars-mobile-hamburger {
+    background: none;
+    border: none;
+    color: #000;
+    cursor: pointer;
+    padding: 0.25rem;
+  }
+
+  .lcars-mobile-title {
+    font-size: 1.1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: #000;
+    text-decoration: none;
+  }
+
+  .lcars-mobile-sidebar {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    transform: translateX(-100%);
+    transition: transform 0.2s ease-in-out;
+  }
+
+  .lcars-mobile-sidebar.open {
+    transform: translateX(0);
+  }
+
+  .lcars-mobile-sidebar-panel {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 16rem;
+    background: var(--lcars-bg);
+    border-right: 3px solid var(--lcars-golden-tanoi);
+    overflow-y: auto;
+    padding: 1rem 0.5rem;
+  }
+
+  .lcars-mobile-sidebar-close {
+    display: flex;
+    justify-content: flex-end;
+    padding: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .lcars-mobile-sidebar-close button {
+    background: none;
+    border: none;
+    color: var(--lcars-golden-tanoi);
+    cursor: pointer;
+    padding: 0.25rem;
+  }
+
+  .lcars-mobile-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+  }
+
+  .lcars-content {
+    padding: 1rem;
+  }
+}
+
+/* === MissionControl::Jobs Overrides === */
+.lcars-admin .mcj-content .section {
+  padding: 0;
+}
+
+.lcars-admin .mcj-content .container {
+  max-width: none;
+  margin: 0;
+}
+
+.lcars-admin .mcj-content,
+.lcars-admin .mcj-content .section,
+.lcars-admin .mcj-content .hero,
+.lcars-admin .mcj-content .footer {
+  background: transparent;
+  color: var(--lcars-periwinkle);
+}
+
+.lcars-admin .mcj-content .navbar {
+  background-color: transparent !important;
+  background: transparent !important;
+  min-height: auto;
+  box-shadow: none;
+}
+
+.lcars-admin .mcj-content .navbar-item,
+.lcars-admin .mcj-content .navbar-link {
+  color: var(--lcars-anakiwa);
+  background: transparent !important;
+}
+
+.lcars-admin .mcj-content .navbar-item:hover,
+.lcars-admin .mcj-content .navbar-link:hover {
+  background: transparent !important;
+  color: var(--lcars-pale-canary);
+}
+
+.lcars-admin .mcj-content .tabs.is-boxed ul {
+  border-bottom-color: var(--lcars-eggplant);
+}
+
+.lcars-admin .mcj-content .tabs.is-boxed li a {
+  color: var(--lcars-periwinkle);
+  border-color: var(--lcars-eggplant);
+  background: transparent;
+}
+
+.lcars-admin .mcj-content .tabs.is-boxed li a:hover {
+  color: var(--lcars-pale-canary);
+  border-color: var(--lcars-blue-bell);
+  background: rgba(153, 153, 204, 0.1);
+}
+
+.lcars-admin .mcj-content .tabs.is-boxed li.is-active a {
+  color: #000;
+  background: var(--lcars-golden-tanoi);
+  border-color: var(--lcars-golden-tanoi);
+  border-bottom-color: transparent;
+}
+
+.lcars-admin .mcj-content .table {
+  background: transparent;
+  color: var(--lcars-periwinkle);
+}
+
+.lcars-admin .mcj-content .table th {
+  color: #000;
+  background: var(--lcars-blue-bell);
+  border-color: rgba(153, 153, 204, 0.15);
+}
+
+.lcars-admin .mcj-content .table td {
+  color: var(--lcars-periwinkle);
+  border-color: rgba(153, 153, 204, 0.15);
+}
+
+.lcars-admin .mcj-content .table.is-hoverable tbody tr:hover {
+  background: rgba(153, 153, 204, 0.15);
+}
+
+.lcars-admin .mcj-content .title,
+.lcars-admin .mcj-content .subtitle {
+  color: var(--lcars-golden-tanoi);
+}
+
+.lcars-admin .mcj-content .tag {
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+}
+
+.lcars-admin .mcj-content .tag.is-warning {
+  background: var(--lcars-golden-tanoi);
+  color: #000;
+}
+
+.lcars-admin .mcj-content .tag.is-danger {
+  background: var(--lcars-red-alert);
+  color: #000;
+}
+
+.lcars-admin .mcj-content .button {
+  font-family: "Arial Narrow", Arial, sans-serif;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.lcars-admin .mcj-content .button.is-warning {
+  background: var(--lcars-golden-tanoi);
+  color: #000;
+  border-color: transparent;
+}
+
+.lcars-admin .mcj-content .button.is-danger {
+  background: var(--lcars-red-alert);
+  color: #000;
+  border-color: transparent;
+}
+
+.lcars-admin .mcj-content .message {
+  background: rgba(40, 40, 60, 0.6);
+}
+
+.lcars-admin .mcj-content .message-body {
+  color: var(--lcars-periwinkle);
+  border-color: var(--lcars-blue-bell);
+}
+
+.lcars-admin .mcj-content a {
+  color: var(--lcars-anakiwa);
+}
+
+.lcars-admin .mcj-content a:hover {
+  color: var(--lcars-pale-canary);
+}
+
+.lcars-admin .mcj-content .has-text-grey {
+  color: var(--lcars-text-muted) !important;
+}
+
+.lcars-admin .mcj-content .select select {
+  background: #111;
+  border-color: var(--lcars-blue-bell);
+  color: var(--lcars-periwinkle);
+}
+
+.lcars-admin .mcj-content .input {
+  background: #111;
+  border-color: var(--lcars-blue-bell);
+  color: var(--lcars-periwinkle);
+}
+
+.lcars-admin .mcj-content .level {
+  color: var(--lcars-periwinkle);
+}
+
+.lcars-admin .mcj-content .is-family-monospace {
+  color: var(--lcars-anakiwa);
+}
+
+.lcars-admin .mcj-content .notification {
+  background: rgba(40, 40, 60, 0.6);
+  color: var(--lcars-periwinkle);
+}
+
+.lcars-admin .mcj-content .box {
+  background: rgba(40, 40, 60, 0.6);
+  color: var(--lcars-periwinkle);
+}
+
+.lcars-admin .mcj-content .label {
+  color: var(--lcars-golden-tanoi);
+}
+
+.lcars-admin .mcj-content strong {
+  color: var(--lcars-golden-tanoi);
+}
+
+.lcars-admin .mcj-content .navbar-dropdown {
+  background: #111;
+  border-color: var(--lcars-blue-bell);
+}
